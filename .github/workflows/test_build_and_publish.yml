@@ -13,7 +13,8 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [24.x, 26.x]
+        # Keep following patch/minor updates, but never select a cached vulnerable version.
+        node-version: ['^24.24.0', '^26.15.0']
 
     steps:
       - uses: actions/checkout@v6.1.0
